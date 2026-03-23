@@ -1,0 +1,94 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 67aa36a23d4c55b17b7f9f5bb4ad91c5
+      size: 432
+    outs:
+    - path: data/raw/test.csv
+      hash: md5
+      md5: 7443713d68c4d3c19499b7eaba1c672d
+      size: 508
+    - path: data/raw/train.csv
+      hash: md5
+      md5: e3979e36262893c4bc47f559364f695e
+      size: 1866
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/raw/test.csv
+      hash: md5
+      md5: 7443713d68c4d3c19499b7eaba1c672d
+      size: 508
+    - path: data/raw/train.csv
+      hash: md5
+      md5: e3979e36262893c4bc47f559364f695e
+      size: 1866
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: d92d407a2d52463a01333ef0d2deb74d
+      size: 1452
+    params:
+      params.yaml:
+        feature_engineering.n_components: 3
+    outs:
+    - path: data/processed/test_processed.csv
+      hash: md5
+      md5: 0669273bf930ebdc3522d71d1267304c
+      size: 1263
+    - path: data/processed/train_processed.csv
+      hash: md5
+      md5: feac5c3fc2f899992854f855fbe7098a
+      size: 4961
+  train_model:
+    cmd: python src/model_training.py
+    deps:
+    - path: data/processed/train_processed.csv
+      hash: md5
+      md5: feac5c3fc2f899992854f855fbe7098a
+      size: 4961
+    - path: src/model_training.py
+      hash: md5
+      md5: af8b8d435734278bdb227bad250805be
+      size: 1021
+    params:
+      params.yaml:
+        model_training.bootstrap: false
+        model_training.criterion: gini
+        model_training.max_depth: 3
+        model_training.n_estimators: 16
+    outs:
+    - path: model.pkl
+      hash: md5
+      md5: 065942cfe563ac8cb4362927b7dad41e
+      size: 21130
+  evaluate_model:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/test_processed.csv
+      hash: md5
+      md5: 0669273bf930ebdc3522d71d1267304c
+      size: 1263
+    - path: model.pkl
+      hash: md5
+      md5: 065942cfe563ac8cb4362927b7dad41e
+      size: 21130
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: bb7d172045510c836b69ebeab6cc2538
+      size: 1635
+    params:
+      params.yaml:
+        feature_engineering.n_components: 3
+        model_training.bootstrap: false
+        model_training.criterion: gini
+        model_training.max_depth: 3
+        model_training.n_estimators: 16
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 0e1579a209a50abe9df8fe1153de4a5f
+      size: 91
