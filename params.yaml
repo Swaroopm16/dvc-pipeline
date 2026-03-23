@@ -2,7 +2,7 @@ feature_engineering:
   n_components: 3
 
 model_training:
-  n_estimators: 130
+  n_estimators: 10
   max_depth: 5
-  bootstrap: false
-  criterion: gini
+  bootstrap: true
+  criterion: entropy

@@ -56,15 +56,15 @@ stages:
       size: 1021
     params:
       params.yaml:
-        model_training.bootstrap: false
-        model_training.criterion: gini
-        model_training.max_depth: 3
-        model_training.n_estimators: 16
+        model_training.bootstrap: true
+        model_training.criterion: entropy
+        model_training.max_depth: 5
+        model_training.n_estimators: 10
     outs:
     - path: model.pkl
       hash: md5
-      md5: 065942cfe563ac8cb4362927b7dad41e
-      size: 21130
+      md5: dee4ff5d73d4ae7f8a7ab5645457e4cd
+      size: 18863
   evaluate_model:
     cmd: python src/model_evaluation.py
     deps:
@@ -74,8 +74,8 @@ stages:
       size: 1263
     - path: model.pkl
       hash: md5
-      md5: 065942cfe563ac8cb4362927b7dad41e
-      size: 21130
+      md5: dee4ff5d73d4ae7f8a7ab5645457e4cd
+      size: 18863
     - path: src/model_evaluation.py
       hash: md5
       md5: bb7d172045510c836b69ebeab6cc2538
@@ -83,12 +83,12 @@ stages:
     params:
       params.yaml:
         feature_engineering.n_components: 3
-        model_training.bootstrap: false
-        model_training.criterion: gini
-        model_training.max_depth: 3
-        model_training.n_estimators: 16
+        model_training.bootstrap: true
+        model_training.criterion: entropy
+        model_training.max_depth: 5
+        model_training.n_estimators: 10
     outs:
     - path: metrics.json
       hash: md5
-      md5: 0e1579a209a50abe9df8fe1153de4a5f
-      size: 91
+      md5: 901e06320a7e60e04fe45e639451f486
+      size: 122
